@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f2"><meta name="description" content="An offline-first IPA and phonology practice app.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>IPA Master</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#home" aria-label="IPA Master home"><span class="brandmark">ɪ</span><span>IPA <i>master</i></span></a><div class="top-actions"><button class="icon-btn" id="quickSettings" aria-label="Settings">⚙</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button></div></header>
+  <main id="app" class="shell">
+    <section id="home" class="screen active">
+      <div class="eyebrow" data-i18n="workspace">YOUR PHONETICS WORKSPACE</div><h1 data-i18n="homeTitle">Understand every sound.</h1><p class="muted intro" data-i18n="homeIntro">A focused place to learn the International Phonetic Alphabet and phonology.</p>
+      <div class="hero-card"><div><div class="eyebrow light">TODAY'S PRACTICE</div><div class="hero-number" id="dueCount">24</div><div class="hero-caption" data-i18n="questionsReady">questions ready to practise</div></div><button class="primary light-button" id="startHome" data-i18n="startPractice">Start practice <span>→</span></button></div>
+      <div class="section-heading"><h2 data-i18n="continueLearning">Continue learning</h2><span class="muted small" data-i18n="yourLibrary">YOUR LIBRARY</span></div>
+      <div class="nav-grid">
+        <button class="nav-card" data-screen="chart"><span class="nav-symbol">ɑː</span><b data-i18n="ipaChart">IPA chart</b><small data-i18n="ipaChartSub">Explore sounds and features</small><span class="arrow">↗</span></button>
+        <button class="nav-card" data-screen="explore"><span class="nav-symbol">◌</span><b data-i18n="explore">Explore</b><small data-i18n="exploreSub">Processes, syllables, accents</small><span class="arrow">↗</span></button>
+        <button class="nav-card" data-screen="stats"><span class="nav-symbol">↗</span><b data-i18n="statistics">Statistics</b><small data-i18n="statsSub">Your progress and weak points</small><span class="arrow">↗</span></button>
+        <button class="nav-card" data-screen="settings"><span class="nav-symbol">⌘</span><b data-i18n="settings">Settings</b><small data-i18n="settingsSub">Make the app yours</small><span class="arrow">↗</span></button>
+      </div>
+      <div class="note"><span class="note-icon">◎</span><div><b data-i18n="offlineReady">Designed for offline learning</b><p data-i18n="offlineSub">After the first visit, your app, saved progress and built-in exercises work without an internet connection.</p></div></div>
+    </section>
+
+    <section id="settings" class="screen">
+      <button class="back-link" data-screen="home">← <span data-i18n="back">Back</span></button><div class="eyebrow" data-i18n="preferences">PREFERENCES</div><h1 data-i18n="settings">Settings</h1><p class="muted" data-i18n="settingsIntro">Choose how you want to study. Changes apply immediately.</p>
+      <div class="settings-list">
+        <div class="setting"><div><b data-i18n="interfaceLanguage">Interface language</b><small data-i18n="interfaceLanguageSub">Also determines accepted answer terminology</small></div><select id="uiLanguage"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ru">Русский</option><option value="he">עברית</option></select></div>
+        <div class="setting"><div><b data-i18n="font">Typeface</b><small data-i18n="fontSub">Choose your reading style</small></div><select id="fontChoice"><option value="times">Times New Roman</option><option value="noto-sans">Noto Sans</option><option value="noto-serif">Noto Serif</option><option value="computer-modern">New Computer Modern</option></select></div>
+        <div class="setting"><div><b data-i18n="soundLanguages">Sound inventory</b><small data-i18n="soundLanguagesSub">Limit questions to sounds used in these languages</small></div><div class="multi" id="languageChoices"></div></div>
+        <div class="setting"><div><b data-i18n="soundGroups">Sound groups</b><small data-i18n="soundGroupsSub">Choose consonants, vowels or both</small></div><div class="segmented" id="groupChoice"><button data-value="both" class="selected">Both</button><button data-value="consonants">Consonants</button><button data-value="vowels">Vowels</button></div></div>
+        <div class="setting"><div><b data-i18n="deckSize">Questions per deck</b><small data-i18n="deckSizeSub">Number of questions in one session</small></div><select id="deckSize"><option>5</option><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+        <div class="setting"><div><b data-i18n="keyboard">Answer keyboard</b><small data-i18n="keyboardSub">Use a built-in IPA keyboard or your phone keyboard</small></div><select id="keyboardMode"><option value="table">IPA chart order</option><option value="alpha">Alphabetical order</option><option value="native">Phone keyboard only</option></select></div>
+        <div class="setting"><div><b data-i18n="showStress">Show stress in word transcription</b><small data-i18n="showStressSub">Include primary and secondary stress marks</small></div><input type="checkbox" id="stressToggle" class="switch" checked></div>
+        <div class="setting"><div><b data-i18n="questionTypes">Question types</b><small data-i18n="questionTypesSub">Select the exercises included in a deck</small></div><button class="text-btn" id="editTypes" data-i18n="chooseTypes">Choose types →</button></div>
+      </div>
+      <div class="settings-footer"><button class="secondary" id="resetSettings" data-i18n="reset">Reset defaults</button><button class="primary" id="settingsDone" data-i18n="done">Done</button></div>
+    </section>
+
+    <section id="practice" class="screen">
+      <div class="practice-top"><button class="back-link" id="leavePractice">← <span data-i18n="leave">Leave practice</span></button><button class="icon-btn" id="practiceSettings" aria-label="Practice settings">⚙</button></div>
+      <div class="progress-meta"><span id="questionCounter">QUESTION 1 / 20</span><span id="scoreMeta">0 correct</span></div><div class="progress-track"><div id="progressFill"></div></div>
+      <div class="question-area"><div class="eyebrow" id="questionCategory">CONSONANTS · ARTICULATION</div><div class="prompt" id="questionPrompt">Describe the following sound.</div><div class="symbol-display" id="questionSymbol">ʃ</div><div class="question-hint" id="questionHint"></div><div id="answerArea"></div><div id="keyboardArea"></div><div id="feedback" class="feedback" aria-live="polite"></div></div>
+      <div class="practice-bottom"><button class="secondary" id="skipQuestion" data-i18n="skip">Skip</button><button class="primary" id="checkAnswer" data-i18n="check">Check answer</button><button class="primary hidden" id="nextQuestion" data-i18n="next">Next question →</button></div>
+    </section>
+
+    <section id="chart" class="screen"><button class="back-link" data-screen="home">← <span data-i18n="back">Back</span></button><div class="eyebrow">REFERENCE</div><h1 data-i18n="ipaChart">IPA chart</h1><p class="muted" data-i18n="chartIntro">Select a symbol to inspect its articulatory features.</p><div class="chart-tabs"><button class="selected" data-chart="consonants" data-i18n="consonants">Consonants</button><button data-chart="vowels" data-i18n="vowels">Vowels</button></div><div id="chartContent"></div><div id="symbolDetail" class="detail-panel hidden"></div></section>
+
+    <section id="explore" class="screen"><button class="back-link" data-screen="home">← <span data-i18n="back">Back</span></button><div class="eyebrow">REFERENCE NOTES</div><h1 data-i18n="explore">Explore</h1><p class="muted" data-i18n="exploreIntro">Short, focused notes on phonological concepts.</p><div id="exploreList" class="explore-list"></div></section>
+
+    <section id="stats" class="screen"><button class="back-link" data-screen="home">← <span data-i18n="back">Back</span></button><div class="eyebrow">YOUR LEARNING</div><h1 data-i18n="statistics">Statistics</h1><div class="stats-grid"><div class="stat-card"><span data-i18n="answered">Answered</span><b id="statAnswered">0</b></div><div class="stat-card"><span data-i18n="accuracy">Accuracy</span><b id="statAccuracy">—</b></div><div class="stat-card"><span data-i18n="streak">Current streak</span><b id="statStreak">0</b></div></div><h2 data-i18n="needsPractice">Sounds to revisit</h2><div id="weakList" class="weak-list"></div><button class="secondary full" id="clearProgress" data-i18n="clearProgress">Clear learning progress</button></section>
+  </main>
+  <nav class="bottom-nav"><button class="active" data-screen="home"><span>⌂</span><small data-i18n="home">Home</small></button><button data-screen="practice" id="navPractice"><span>◉</span><small data-i18n="practice">Practice</small></button><button data-screen="chart"><span>ɑ</span><small data-i18n="chart">Chart</small></button><button data-screen="stats"><span>↗</span><small data-i18n="progress">Progress</small></button></nav>
+  <div id="typeModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2 data-i18n="questionTypes">Question types</h2><button class="icon-btn" id="closeTypes">✕</button></div><div id="typeChoices" class="type-choices"></div><button class="primary full" id="saveTypes" data-i18n="apply">Apply</button></div></div>
+  <div id="settingsModal" class="modal hidden"><div class="modal-card compact"><div class="modal-head"><h2 data-i18n="quickSettings">Practice settings</h2><button class="icon-btn" id="closeQuick">✕</button></div><p class="muted small" data-i18n="quickSettingsSub">You can change settings without losing your place.</p><button class="secondary full" id="openFullSettings" data-i18n="allSettings">All settings</button><button class="primary full" id="resumePractice" data-i18n="resume">Resume practice</button></div></div>
+  <script src="app.js"></script>
+</body></html>
