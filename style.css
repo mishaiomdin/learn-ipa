@@ -3,3 +3,26 @@
 /* Practice is a single-screen workspace on phones. */
 @media(max-width:600px){body:has(#practice.active){overflow:hidden}.shell:has(#practice.active){height:calc(100dvh - 112px - env(safe-area-inset-bottom));padding:10px 15px 6px;overflow:hidden}.screen#practice.active{height:100%;display:flex;flex-direction:column;overflow:hidden}.question-area{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(8px,2vh,16px) 0 4px}.question-area #answerArea{min-height:0}.question-area #keyboardArea{flex-shrink:0}.question-area .symbol-display{margin:clamp(7px,1.5vh,13px) auto}.question-area .prompt{font-size:clamp(16px,4.2vw,21px)}.question-area .answer-input{margin:7px 0}.question-area .choice-grid{margin:8px 0}.ipa-keyboard{max-height:20dvh}.practice-bottom{flex-shrink:0}.practice-top{flex-shrink:0}.progress-meta,.progress-track{flex-shrink:0}.setting{align-items:flex-start;flex-direction:column;gap:7px}.setting select{max-width:100%;width:100%}.multi{justify-content:flex-start}.inventory-options{justify-items:start}.segmented{width:100%}.segmented button{flex:1}.answer-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.field input,.feature-select{padding:9px 6px;font-size:12px}.field label{font-size:9px}.shell{padding:22px 16px 85px}.hero-card{padding:17px;min-height:130px}.hero-number{font-size:45px}.light-button{font-size:10px;padding:9px}.nav-card{min-height:110px;padding:12px}.stats-grid{gap:6px}.stat-card{padding:9px}.stat-card b{font-size:19px}}
 [dir=rtl] .brand,[dir=rtl] .topbar,[dir=rtl] .practice-top{direction:rtl}
+@font-face {
+  font-family: 'New Computer Modern';
+  src: url('./fonts/NewCM10-Regular.otf') format('otf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'New Computer Modern';
+  src: url('./fonts/NewCM10-Bold.otf') format('otf');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'New Computer Modern';
+  src: url('./fonts/NewCM10-Italic.otf') format('otf');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
