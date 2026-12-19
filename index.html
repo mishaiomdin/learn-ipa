@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f7f6f2"><meta name="description" content="An offline-first IPA and phonology practice app.">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f7fc"><meta name="description" content="An offline-first IPA and phonology practice app.">
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
   <title>IPA Master</title><link rel="stylesheet" href="style.css">
 </head>
@@ -26,8 +26,10 @@
       <button class="back-link" data-screen="home">← <span data-i18n="back">Back</span></button><div class="eyebrow" data-i18n="preferences">PREFERENCES</div><h1 data-i18n="settings">Settings</h1><p class="muted" data-i18n="settingsIntro">Choose how you want to study. Changes apply immediately.</p>
       <div class="settings-list">
         <div class="setting"><div><b data-i18n="interfaceLanguage">Interface language</b><small data-i18n="interfaceLanguageSub">Also determines accepted answer terminology</small></div><select id="uiLanguage"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ru">Русский</option><option value="he">עברית</option></select></div>
-        <div class="setting"><div><b data-i18n="font">Typeface</b><small data-i18n="fontSub">Choose your reading style</small></div><select id="fontChoice"><option value="times">Times New Roman</option><option value="noto-sans">Noto Sans</option><option value="noto-serif">Noto Serif</option><option value="computer-modern">New Computer Modern</option></select></div>
-        <div class="setting"><div><b data-i18n="soundLanguages">Sound inventory</b><small data-i18n="soundLanguagesSub">Limit questions to sounds used in these languages</small></div><div class="multi" id="languageChoices"></div></div>
+        <div class="setting"><div><b data-i18n="font">Interface font</b><small>Reading text</small></div><select id="fontChoice"><option value="times">Times New Roman</option><option value="noto-sans">Noto Sans</option><option value="noto-serif">Noto Serif</option><option value="computer-modern">New Computer Modern</option><option value="google-sans">Google Sans</option><option value="inter">Inter</option></select></div>
+        <div class="setting"><div><b>IPA symbol font</b><small>Independent font for phonetic symbols</small></div><select id="ipaFontChoice"><option value="times">Times New Roman</option><option value="noto-sans">Noto Sans</option><option value="noto-serif">Noto Serif</option><option value="computer-modern">New Computer Modern</option><option value="google-sans">Google Sans</option><option value="inter">Inter</option></select></div>
+        <div class="setting"><div><b>Feature answer controls</b><small>Choose between typing terms and tapping options</small></div><select id="featureMode"><option value="text">Type answers</option><option value="choice">Tap choices</option></select></div>
+        <div class="setting"><div><b data-i18n="soundLanguages">Sound inventory</b><small data-i18n="soundLanguagesSub">Choose languages or all IPA</small></div><div class="inventory-options"><label><input type="radio" name="inventoryMode" id="allIPA" value="all"> All IPA symbols</label><label><input type="radio" name="inventoryMode" id="languageIPA" value="languages"> Selected languages</label><div class="multi" id="languageChoices"></div></div></div>
         <div class="setting"><div><b data-i18n="soundGroups">Sound groups</b><small data-i18n="soundGroupsSub">Choose consonants, vowels or both</small></div><div class="segmented" id="groupChoice"><button data-value="both" class="selected">Both</button><button data-value="consonants">Consonants</button><button data-value="vowels">Vowels</button></div></div>
         <div class="setting"><div><b data-i18n="deckSize">Questions per deck</b><small data-i18n="deckSizeSub">Number of questions in one session</small></div><select id="deckSize"><option>5</option><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
         <div class="setting"><div><b data-i18n="keyboard">Answer keyboard</b><small data-i18n="keyboardSub">Use a built-in IPA keyboard or your phone keyboard</small></div><select id="keyboardMode"><option value="table">IPA chart order</option><option value="alpha">Alphabetical order</option><option value="native">Phone keyboard only</option></select></div>
